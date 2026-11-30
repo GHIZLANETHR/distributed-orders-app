@@ -25,10 +25,8 @@
         <axon.version>5.4.0</axon.version>
     </properties>
 
-    <!-- Dependency Management -->
     <dependencyManagement>
         <dependencies>
-
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
@@ -36,17 +34,21 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
         </dependencies>
     </dependencyManagement>
 
-    <!-- Dependencies -->
     <dependencies>
 
-        <!-- Spring Boot Web -->
+        <!-- Spring Boot Web MVC -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Spring Data Commons -->
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-commons</artifactId>
         </dependency>
 
         <!-- Axon Framework -->
@@ -64,7 +66,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Spring Boot Test -->
+        <!-- Spring Boot Tests -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
