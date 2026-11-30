@@ -1,35 +1,27 @@
-package org.ghizlane.customerservice.entities;
+package org.ghizlane.customerservice.entity;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "customers")
 public class Customer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @NotBlank
     private String name;
-
-    @NotBlank
     private String address;
-
-    @Email
-    @NotBlank
-    @Column(unique = true)
     private String email;
-
     private String phone;
 
     public Customer() {
     }
 
-    public Customer(String name, String address,
+    public Customer(String id, String name, String address,
                     String email, String phone) {
+        this.id = id;
         this.name = name;
         this.address = address;
         this.email = email;
