@@ -6,5 +6,4 @@ public record CustomerCreatedEvent(
         String address,
         String email,
         String phone
-) {
-}
+) {}

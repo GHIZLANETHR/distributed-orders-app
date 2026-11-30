@@ -6,18 +6,30 @@ spring:
     name: customer-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/customers_db?createDatabaseIfNotExist=true
+    url: jdbc:mysql://localhost:3306/customer_db?createDatabaseIfNotExist=true
     username: root
-    password:
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: root
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
+    open-in-view: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8088/realms/distributed-orders
+
+axon:
+  axonserver:
+    servers: localhost:8124
 
 eureka:
   client:
@@ -28,4 +40,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,metrics
